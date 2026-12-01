@@ -1,0 +1,14 @@
+{
+  "name": "Tiarael",
+  "short_name": "Tiarael",
+  "description": "Sculpted corsetry, hand-finished beading and bespoke occasionwear.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf5f0",
+  "theme_color": "#1d2150",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

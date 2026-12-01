@@ -15,10 +15,6 @@ import chatRoutes from "./routes/chat.routes.js";
 
 
 
-
-
-
-
 const app = express();
 
 app.set("trust proxy", 1); // correct client IPs behind Render/Railway/etc. (needed for rate limiting)

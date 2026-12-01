@@ -1,30 +1,3 @@
-// import { env } from "./config/env.js";
-// import { sql } from "./config/db.js";
-// import app from "./app.js";
-// import { seedAdmin } from "./services/seedAdmin.js";
-
-// // Fail fast with a clear message if the database can't be reached.
-// try {
-//   await sql`select 1`;
-//   console.log("Database connected.");
-// } catch (err) {
-//   console.error("Could not connect to the database:", err.message);
-//   process.exit(1);
-// }
-
-// const server = app.listen(env.PORT, () =>
-//   console.log(`API running on port ${env.PORT}`),
-// );
-
-// const shutdown = () => {
-//   server.close(async () => {
-//     await sql.end({ timeout: 5 });
-//     process.exit(0);
-//   });
-// };
-// process.on("SIGTERM", shutdown);
-// process.on("SIGINT", shutdown);
-
 
 
 import { env } from "./config/env.js";
