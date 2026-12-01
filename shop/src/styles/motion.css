@@ -1,0 +1,112 @@
+:root { --ease-out: cubic-bezier(.2, .8, .2, 1); }
+
+/* ---------- Page transition (opacity only, so fixed popups still work) ---------- */
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.page-in { animation: pageIn .55s ease both; }
+
+/* ---------- Scroll reveal ---------- */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: none; }
+}
+.reveal { opacity: 0; }
+.reveal.is-in { opacity: 1; animation: revealUp .8s var(--ease-out) var(--d, 0ms) backwards; }
+
+/* ---------- Images: shimmer placeholder, then blur-up fade ---------- */
+@keyframes shimmer { to { background-position: -200% 0; } }
+.cat-card .cat-card__media,
+.bp .bp__media,
+img.bd__img,
+img.ci__img {
+  background: linear-gradient(110deg, #ece7e2 30%, #f8f5f2 50%, #ece7e2 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.6s linear 8;
+}
+img.img-fade {
+  opacity: 0;
+  filter: blur(14px);
+  transition: opacity .9s ease, filter 1.1s ease, transform .5s ease !important;
+}
+img.img-fade.is-loaded { opacity: 1; filter: none; }
+
+/* ---------- Product cards and blog cards ---------- */
+.cat-card { transition: transform .4s var(--ease-out); }
+.cat-card .cat-card__media { transition: box-shadow .4s ease; }
+@media (hover: hover) {
+  .cat-card:hover { transform: translateY(-6px); }
+  .cat-card:hover .cat-card__media { box-shadow: 0 18px 40px rgba(29, 33, 80, .18); }
+  .bp { transition: box-shadow .4s ease; }
+  .bp:hover { box-shadow: 0 16px 36px rgba(29, 33, 80, .12); }
+}
+
+/* ---------- Buttons ---------- */
+.btn, .au__btn, .co__submit, .pm__add, .cart__go, .pop__btn, .ad-btn {
+  transition: transform .2s var(--ease-out), box-shadow .25s ease, background .2s ease, color .2s ease;
+}
+@media (hover: hover) {
+  .btn:hover, .au__btn:hover, .co__submit:hover, .pm__add:hover, .cart__go:hover, .ad-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .16);
+  }
+}
+.btn:active, .au__btn:active, .co__submit:active, .pm__add:active, .cart__go:active, .ad-btn:active {
+  transform: scale(.97);
+}
+
+/* ---------- Navbar ---------- */
+.navbar__links a { position: relative; }
+.navbar__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease-out);
+}
+.navbar__links a:hover::after,
+.navbar__links a[aria-current="page"]::after { transform: scaleX(1); }
+
+@keyframes badgePop { 0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.navbar__badge.is-pop { animation: badgePop .45s var(--ease-out); }
+
+/* ---------- Product popup ---------- */
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes pmIn   { from { opacity: 0; transform: translateY(24px); } }
+@keyframes popIn  { from { opacity: 0; transform: scale(.92); } }
+.pm { animation: pmIn .4s var(--ease-out) backwards; }
+.pop { animation: fadeIn .25s ease backwards; }
+.pop__box { animation: popIn .35s var(--ease-out) backwards; }
+
+/* ---------- Chat ---------- */
+@keyframes fabIn   { from { transform: scale(0); } }
+@keyframes fabPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(29, 33, 80, .35); }
+  70%  { box-shadow: 0 0 0 16px rgba(29, 33, 80, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 33, 80, 0); }
+}
+@keyframes panelIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes msgIn   { from { opacity: 0; transform: translateY(8px); } }
+.sc__fab { animation: fabIn .5s var(--ease-out) 3.2s backwards, fabPulse 2.8s ease-out 4s 3; }
+.sc__panel { animation: panelIn .35s var(--ease-out); }
+.sc__msg, .ch__msg { animation: msgIn .3s ease backwards; }
+
+/* ---------- Helpers you can add to Home / hero elements ---------- */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.kb { animation: kenburns 14s ease-in-out infinite alternate; }  /* put on a hero <img> inside an overflow:hidden box */
+.rise { animation: revealUp .9s var(--ease-out) var(--d, 0ms) backwards; }  /* hero headings and buttons */
+.float { animation: float 6s ease-in-out infinite; }
+
+/* ---------- Respect reduced-motion settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Hero: hold the animations until the splash loader has left */
+html:not(.is-ready) .rise,
+html:not(.is-ready) .kb { animation-play-state: paused; }
+
+.hero { overflow: hidden; }          /* keeps the slow zoom inside the hero */
+.hero__slide { will-change: transform; }
+.hero__dot { transition: transform .3s var(--ease-out), background .3s ease, width .3s var(--ease-out); }
+.hero__dot:hover { transform: scale(1.25); }
