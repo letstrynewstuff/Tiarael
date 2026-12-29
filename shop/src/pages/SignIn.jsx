@@ -1,9 +1,9 @@
 // import { useState } from "react";
 // import AuthShell, { PasswordField } from "../components/AuthShell.jsx";
-// import { signIn, signOut, useSession } from "../data/authStore.js";
+// import { signIn, signOut, useAuth } from "../data/authStore.js";
 
 // export default function SignIn() {
-//   const session = useSession();
+//   const { user: session, ready } = useAuth();
 //   const [error, setError] = useState("");
 //   const [busy, setBusy] = useState(false);
 
@@ -18,8 +18,10 @@
 //       setError(res.error);
 //       return;
 //     }
-//     window.location.hash = "#/";
+//     window.location.hash = res.user.role === "admin" ? "#/admin" : "#/";
 //   };
+
+//   if (!ready) return null;
 
 //   if (session) {
 //     return (
@@ -28,6 +30,11 @@
 //         lead={`Signed in as ${session.email}.`}
 //       >
 //         <div className="au__form">
+//           {session.role === "admin" && (
+//             <a href="#/admin" className="au__btn">
+//               Go to admin dashboard
+//             </a>
+//           )}
 //           <a href="#/shop" className="au__btn">
 //             Browse the collection
 //           </a>
@@ -81,6 +88,19 @@ import { useState } from "react";
 import AuthShell, { PasswordField } from "../components/AuthShell.jsx";
 import { signIn, signOut, useAuth } from "../data/authStore.js";
 
+const NEXT_KEY = "tiarael.next"; 
+
+
+function readNext(remove = false) {
+  try {
+    const v = sessionStorage.getItem(NEXT_KEY);
+    if (remove) sessionStorage.removeItem(NEXT_KEY);
+    return v && /^\/[a-z/-]*$/.test(v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function SignIn() {
   const { user: session, ready } = useAuth();
   const [error, setError] = useState("");
@@ -97,7 +117,12 @@ export default function SignIn() {
       setError(res.error);
       return;
     }
-    window.location.hash = res.user.role === "admin" ? "#/admin" : "#/";
+    const next = readNext(true);
+    window.location.hash = next
+      ? `#${next}`
+      : res.user.role === "admin"
+        ? "#/admin"
+        : "#/";
   };
 
   if (!ready) return null;
@@ -132,7 +157,11 @@ export default function SignIn() {
   return (
     <AuthShell
       title="Welcome back"
-      lead="Sign in to your Tiarael account."
+      lead={
+        readNext() === "/checkout"
+          ? "Please sign in to continue to checkout."
+          : "Sign in to your Tiarael account."
+      }
       footer={
         <>
           New here? <a href="#/register">Create an account</a>
