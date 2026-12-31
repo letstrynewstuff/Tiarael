@@ -60,7 +60,7 @@ import orderRoutes from "./routes/order.routes.js";
 import blogRoutes from "./routes/blog.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
 import stripeRoutes from "./routes/stripe.routes.js";
-
+import newsletterRoutes from "./routes/newsletter.routes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -100,5 +100,7 @@ app.use("/api/chat", chatRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
+app.use("/api/newsletter", newsletterRoutes);
+
 
 export default app;

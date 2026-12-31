@@ -2,8 +2,8 @@ import { useState } from "react";
 
 // PLACEHOLDERS: replace with your real details.
 const EMAIL = "hello@tiarael.com";
-const WHATSAPP = "447000000000"; // country code + number, no "+" or spaces
-const INSTAGRAM = "tiaraelfashion";
+// const WHATSAPP = "447000000000"; // country code + number, no "+" or spaces
+// const INSTAGRAM = "tiaraelfashion";
 
 const TOPICS = [
   "Bespoke order",
@@ -72,7 +72,7 @@ export default function Contact() {
               <h2>Email</h2>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
-            <div className="contact__card">
+            {/* <div className="contact__card">
               <h2>WhatsApp</h2>
               <a
                 href={`https://wa.me/${WHATSAPP}`}
@@ -91,7 +91,7 @@ export default function Contact() {
               >
                 @{INSTAGRAM}
               </a>
-            </div>
+            </div> */}
             <div className="contact__card">
               <h2>Studio</h2>
               <p>United Kingdom. Appointments by booking only.</p>

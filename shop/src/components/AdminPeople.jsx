@@ -518,6 +518,185 @@
 //   );
 // }
 
+// import { useEffect, useState } from "react";
+// import {
+//   getUsersRequest,
+//   getOrdersRequest,
+//   updateOrderStatusRequest,
+// } from "../api/adminApi.js";
+// import { errorMessage } from "../api/axios.js";
+// import { formatPrice } from "../data/products.js";
+// import BrandLoader from "./BrandLoader.jsx";
+
+// const STATUSES = [
+//   "Pending",
+//   "Confirmed",
+//   "In progress",
+//   "Delivered",
+//   "Cancelled",
+// ];
+// const fmtDate = (iso) =>
+//   new Date(iso).toLocaleDateString("en-GB", {
+//     day: "numeric",
+//     month: "short",
+//     year: "numeric",
+//   });
+
+// export function Users() {
+//   const [users, setUsers] = useState([]);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState("");
+//   const [q, setQ] = useState("");
+
+//   useEffect(() => {
+//     getUsersRequest()
+//       .then((r) => setUsers(r.data.users))
+//       .catch((e) => setError(errorMessage(e)))
+//       .finally(() => setLoading(false));
+//   }, []);
+
+//   const term = q.trim().toLowerCase();
+//   const rows = users.filter(
+//     (u) =>
+//       !term ||
+//       u.name.toLowerCase().includes(term) ||
+//       (u.email || "").toLowerCase().includes(term),
+//   );
+
+//   return (
+//     <div className="ad-card">
+//       <h2 className="ad-h">Registered users ({users.length})</h2>
+
+//       <div className="ad-tools">
+//         {loading && <BrandLoader layout="block" size="sm" />}
+//         <input
+//           type="search"
+//           placeholder="Search name or email"
+//           aria-label="Search users"
+//           value={q}
+//           onChange={(e) => setQ(e.target.value)}
+//         />
+//       </div>
+
+//       {error && <p className="ad-msg is-error">{error}</p>}
+
+//       <div className="ad-scroll">
+//         <table className="ad-table">
+//           <thead>
+//             <tr>
+//               <th>Name</th>
+//               <th>Email</th>
+//               <th>Phone</th>
+//               <th>Joined</th>
+//             </tr>
+//           </thead>
+//           <tbody>
+//             {rows.map((u) => (
+//               <tr key={u.id}>
+//                 <td>{u.name}</td>
+//                 <td>{u.email}</td>
+//                 <td>{u.phone || "-"}</td>
+//                 <td>{fmtDate(u.createdAt)}</td>
+//               </tr>
+//             ))}
+//             {!loading && rows.length === 0 && (
+//               <tr>
+//                 <td colSpan={4} className="ad-muted">
+//                   No users match.
+//                 </td>
+//               </tr>
+//             )}
+//           </tbody>
+//         </table>
+//       </div>
+//     </div>
+//   );
+// }
+
+// export function Orders() {
+//   const [orders, setOrders] = useState([]);
+//   const [loading, setLoading] = useState(true);
+//   const [error, setError] = useState("");
+
+//   useEffect(() => {
+//     getOrdersRequest()
+//       .then((r) => setOrders(r.data.orders))
+//       .catch((e) => setError(errorMessage(e)))
+//       .finally(() => setLoading(false));
+//   }, []);
+
+//   const changeStatus = async (id, status) => {
+//     const prev = orders;
+//     setOrders((cur) => cur.map((o) => (o.id === id ? { ...o, status } : o)));
+//     try {
+//       await updateOrderStatusRequest(id, status);
+//     } catch (e) {
+//       setOrders(prev);
+//       setError(errorMessage(e));
+//     }
+//   };
+
+//   return (
+//     <div className="ad-card">
+//       <h2 className="ad-h">Orders ({orders.length})</h2>
+
+//       {error && <p className="ad-msg is-error">{error}</p>}
+//       {loading && <BrandLoader layout="block" size="sm" />}
+//       {!loading && orders.length === 0 && (
+//         <p className="ad-muted">No orders yet.</p>
+//       )}
+
+//       <ul className="ad-list">
+//         {orders.map((o) => (
+//           <li key={o.id} className="ad-order">
+//             <div className="ad-order__top">
+//               <div>
+//                 <strong>{o.id}</strong>
+//                 <span className="ad-muted"> · {fmtDate(o.date)}</span>
+//               </div>
+//               <select
+//                 aria-label={`Status for ${o.id}`}
+//                 value={o.status}
+//                 onChange={(e) => changeStatus(o.id, e.target.value)}
+//                 className={`ad-status ad-status--${o.status.replace(/\s/g, "").toLowerCase()}`}
+//               >
+//                 {STATUSES.map((s) => (
+//                   <option key={s}>{s}</option>
+//                 ))}
+//               </select>
+//             </div>
+
+//             <p className="ad-order__who">
+//               {o.customer} · {o.email}
+//               {o.phone ? ` · ${o.phone}` : ""}
+//             </p>
+//             {o.address && <p className="ad-muted">{o.address}</p>}
+//             {o.notes && <p className="ad-muted">Notes: {o.notes}</p>}
+
+//             <ul className="ad-items">
+//               {o.items.map((it, i) => (
+//                 <li key={i}>
+//                   <span>
+//                     {it.name}{" "}
+//                     <span className="ad-muted">
+//                       {it.size ? `(Size ${it.size}) ` : ""}× {it.qty}
+//                     </span>
+//                   </span>
+//                   <span>{formatPrice(it.price * it.qty)}</span>
+//                 </li>
+//               ))}
+//             </ul>
+//             <div className="ad-total">
+//               <span>Total</span>
+//               <strong>{formatPrice(o.total)}</strong>
+//             </div>
+//           </li>
+//         ))}
+//       </ul>
+//     </div>
+//   );
+// }
+
 import { useEffect, useState } from "react";
 import {
   getUsersRequest,
@@ -535,6 +714,28 @@ const STATUSES = [
   "Delivered",
   "Cancelled",
 ];
+
+const PAYMENTS = {
+  paid: "Paid",
+  unpaid: "Awaiting payment",
+  expired: "Payment expired",
+  failed: "Payment failed",
+};
+
+const FILTERS = [
+  ["paid", "Paid", (p) => p === "paid"],
+  ["unpaid", "Awaiting payment", (p) => p === "unpaid"],
+  ["notPaid", "Not paid", (p) => p === "expired" || p === "failed"],
+  ["all", "All", () => true],
+];
+
+const payCss = `
+.ad-pay{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:#f1ece8;color:#5f5853}
+.ad-pay--paid{background:#e6f5e9;color:#1e6423}
+.ad-pay--unpaid{background:#fff4e0;color:#805500}
+.ad-pay--expired,.ad-pay--failed{background:#fdeaea;color:#a3211a}
+`;
+
 const fmtDate = (iso) =>
   new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -617,6 +818,7 @@ export function Orders() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState("paid");
 
   useEffect(() => {
     getOrdersRequest()
@@ -626,33 +828,60 @@ export function Orders() {
   }, []);
 
   const changeStatus = async (id, status) => {
-    const prev = orders;
-    setOrders((cur) => cur.map((o) => (o.id === id ? { ...o, status } : o)));
+    const previous = orders.find((o) => o.id === id)?.status;
+    const apply = (value) =>
+      setOrders((cur) =>
+        cur.map((o) => (o.id === id ? { ...o, status: value } : o)),
+      );
+
+    setError("");
+    apply(status);
     try {
       await updateOrderStatusRequest(id, status);
     } catch (e) {
-      setOrders(prev);
+      apply(previous);
       setError(errorMessage(e));
     }
   };
 
+  const matches = FILTERS.find(([key]) => key === filter)[2];
+  const visible = orders.filter((o) => matches(o.paymentStatus));
+
   return (
     <div className="ad-card">
-      <h2 className="ad-h">Orders ({orders.length})</h2>
+      <style>{payCss}</style>
+      <h2 className="ad-h">Orders</h2>
+
+      <div className="ad-tools ad-chips">
+        {FILTERS.map(([key, label, test]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            className={filter === key ? "is-active" : ""}
+            onClick={() => setFilter(key)}
+          >
+            {label} ({orders.filter((o) => test(o.paymentStatus)).length})
+          </button>
+        ))}
+      </div>
 
       {error && <p className="ad-msg is-error">{error}</p>}
       {loading && <BrandLoader layout="block" size="sm" />}
-      {!loading && orders.length === 0 && (
-        <p className="ad-muted">No orders yet.</p>
+      {!loading && visible.length === 0 && (
+        <p className="ad-muted">No orders here.</p>
       )}
 
       <ul className="ad-list">
-        {orders.map((o) => (
+        {visible.map((o) => (
           <li key={o.id} className="ad-order">
             <div className="ad-order__top">
               <div>
                 <strong>{o.id}</strong>
                 <span className="ad-muted"> · {fmtDate(o.date)}</span>
+                <span className={`ad-pay ad-pay--${o.paymentStatus}`}>
+                  {PAYMENTS[o.paymentStatus] ?? o.paymentStatus ?? "Unknown"}
+                </span>
               </div>
               <select
                 aria-label={`Status for ${o.id}`}
@@ -661,7 +890,16 @@ export function Orders() {
                 className={`ad-status ad-status--${o.status.replace(/\s/g, "").toLowerCase()}`}
               >
                 {STATUSES.map((s) => (
-                  <option key={s}>{s}</option>
+                  <option
+                    key={s}
+                    disabled={
+                      o.paymentStatus !== "paid" &&
+                      s !== "Pending" &&
+                      s !== "Cancelled"
+                    }
+                  >
+                    {s}
+                  </option>
                 ))}
               </select>
             </div>

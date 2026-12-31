@@ -21,3 +21,11 @@ export const registerLimiter = rateLimit({
   legacyHeaders: false,
   message: tooMany,
 });
+
+export const newsletterLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 8,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many attempts. Please wait a while and try again." },
+});
