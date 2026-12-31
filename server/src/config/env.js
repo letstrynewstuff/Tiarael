@@ -190,6 +190,9 @@ export const env = Object.freeze({
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
   STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
   STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+  PAYSTACK_SECRET_KEY: process.env.PAYSTACK_SECRET_KEY,
+  PAYSTACK_CURRENCY: (process.env.PAYSTACK_CURRENCY || "NGN").toUpperCase(),
+  PAYSTACK_USD_RATE: Number(process.env.PAYSTACK_USD_RATE) || 0,
 
   // Email (Resend)
   RESEND_API_KEY: process.env.RESEND_API_KEY,
